@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" fill="none">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v4" stroke="#161615" stroke-width="1.6"/>
+    </pattern>
+    <linearGradient id="trail">
+      <stop stop-color="#1d1d1b" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#1d1d1b"/>
+    </linearGradient>
+    <path id="spark" d="M0-13C1.5-4 3-2 11 0 3 2 1.5 4 0 13-1.5 4-3 2-11 0-3-2-1.5-4 0-13Z"/>
+    <style>
+      .ink { color: #1d1d1b }
+      @media (prefers-color-scheme:dark) {
+        .ink { color:#eeeae3 }
+        #trail stop { stop-color:#eeeae3 }
+      }
+    </style>
+  </defs>
+  <g class="ink" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 104C62 104 78 160 156 150 247 139 237 41 193 64 146 88 204 200 342 102" stroke="url(#trail)" stroke-width="2.4" stroke-dasharray="6 8"/>
+    <g fill="currentColor" stroke-width="1.2">
+      <use href="#spark" transform="translate(139 90) scale(.8)"/>
+      <use href="#spark" transform="translate(511 102) scale(.88)"/>
+      <use href="#spark" transform="translate(296 40) scale(.54)"/>
+    </g>
+    <use href="#spark" transform="translate(276 112) scale(1.13)" fill="#ff692d" stroke-width="1.7"/>
+    <use href="#spark" transform="translate(457 159) scale(.62)" fill="#ff692d" stroke-width="2.4"/>
+    <path d="m303 86 27-4m-11 13 21-5m-14 47 28-20m-9 21 10-9" stroke-width="2.2"/>
+  </g>
+  <g stroke="#1c1b18" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#ff762e" d="m309 68 186-43-65 111-29-18-36 31-4-55Z"/>
+    <path fill="#ff9250" d="m309 68 186-43-134 69Z"/>
+    <path fill="#fff2d8" d="m361 94 134-69-115 80-15 44Z"/>
+    <path fill="url(#hatch)" d="m361 94 134-69-115 80-15 44Z"/>
+    <path fill="#1c1b18" d="m365 149 15-44 21 13Z"/>
+    <path fill="#ff641e" d="m380 105 115-80-65 111Z"/>
+    <path d="m386 104 96-69M325 68l133-32" stroke="#ffe0b3" stroke-width="2.4"/>
+    <path d="m399 77 65-35m-48 77 12 7 19-28" stroke-width="1.5"/>
+  </g>
+</svg>

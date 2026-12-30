@@ -1,529 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Conversor de JSON para classes Dart. Converta JSON em código Dart completo com métodos fromJson, toJson, copyWith e mais. Ideal para desenvolvedores Flutter e Dart."
-    />
-    <meta
-      name="keywords"
-      content="JSON, Dart, conversor, Flutter, fromJson, toJson, code generator"
-    />
-    <meta name="author" content="Seu Nome ou Empresa" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="index, follow" />
-    <title>Conversor de JSON para Classes Dart - Ferramenta Online</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-      };
-    </script>
-
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- Ace Editor -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.15.3/ace.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Converta JSON em classes Dart para Flutter. Formate, valide e gere código com fromJson, toJson e copyWith no seu navegador.">
+    <title>JSON para Dart · JSON2Dart</title>
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/workspace.css">
+    <script src="assets/site.js"></script>
+    <script defer src="assets/ace/ace.js"></script>
+    <script defer src="assets/ace/mode-json.js"></script>
+    <script defer src="assets/ace/mode-dart.js"></script>
+    <script defer src="assets/generator.js"></script>
+    <script defer src="assets/examples.js"></script>
+    <script defer src="assets/editor.js"></script>
+    <script defer src="assets/converter.js"></script>
   </head>
-  <body class="bg-gray-900 text-white min-h-screen flex flex-col">
-    <!-- Include Navigation -->
-    <div id="nav-placeholder"></div>
-
-    <main class="flex-grow container mx-auto px-4 py-6">
-      <!-- Breve explicação -->
-      <section class="mb-6">
-        <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
-          <h2 class="text-2xl font-bold mb-4">
-            Bem-vindo ao Conversor JSON para Dart
-          </h2>
-          <p class="text-gray-300">
-            Este conversor transforma seu JSON em código Dart completo, com
-            métodos <code>fromJson</code>, <code>toJson</code>,
-            <code>copyWith</code> e outros, facilitando a integração em seus
-            projetos Flutter ou Dart. Basta inserir o nome da classe raiz e
-            colar seu JSON no editor à esquerda. Clique em "Gerar Código" e veja
-            o resultado no painel à direita. Você também pode copiar o código
-            gerado com um clique.
-          </p>
+  <body data-page="index">
+    <header class="site-header"></header>
+    <main class="wrap" id="main">
+      <section class="hero">
+        <div>
+          <h1>JSON para <span>Dart</span></h1>
+          <p>Transforme seu JSON em classes Dart prontas para usar no Flutter.</p>
         </div>
+        <div class="flight" aria-hidden="true"><img src="assets/flight.svg" alt=""></div>
       </section>
 
-      <div class="flex flex-col lg:flex-row gap-6">
-        <!-- Área de entrada -->
-        <div class="lg:w-1/2 bg-gray-800 p-6 rounded shadow flex flex-col">
-          <div class="mb-4">
-            <label
-              for="className"
-              class="block text-gray-300 font-semibold mb-1"
-              >Nome da Classe Raiz</label
-            >
-            <input
-              id="className"
-              type="text"
-              placeholder="Ex: Response"
-              class="w-full border border-gray-600 rounded p-2 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+      <div class="toolbar">
+        <label class="class-field" for="className">
+          <span>Classe raiz</span>
+          <input type="text" id="className" placeholder="Ex. User" autocomplete="off" autocorrect="off" spellcheck="false">
+        </label>
+        <details class="dropdown" id="samples">
+          <summary class="button"><i data-icon="file"></i><span>Carregar exemplo</span><i data-icon="chevron"></i></summary>
+          <div class="popover" id="sampleList"></div>
+        </details>
+        <details class="dropdown" id="options">
+          <summary class="button"><i data-icon="sliders"></i>Opções</summary>
+          <div class="popover">
+            <h2>Geração do código</h2>
+            <label>Campos opcionais <input type="checkbox" name="useNullSafety"></label>
+            <label>Gerar copyWith <input type="checkbox" name="generateCopyWith"></label>
+            <label>Gerar métodos RawJson <input type="checkbox" name="generateToRawJson"></label>
+            <label>Ordenar propriedades <input type="checkbox" name="sortProperties"></label>
+            <a href="settings.html">Todas as configurações <i data-icon="arrow"></i></a>
           </div>
-          <div class="mb-4">
-            <div class="flex justify-between items-center mb-2">
-              <label for="jsonEditor" class="block text-gray-300 font-semibold"
-                >JSON</label
-              >
-              <div class="flex space-x-2">
-                <button
-                  id="formatJsonBtn"
-                  class="text-sm bg-gray-700 hover:bg-gray-600 text-white px-3 py-1 rounded"
-                >
-                  <i class="fa-solid fa-code mr-1"></i>Formatar
-                </button>
-                <button
-                  id="clearJsonBtn"
-                  class="text-sm bg-gray-700 hover:bg-gray-600 text-white px-3 py-1 rounded"
-                >
-                  <i class="fa-solid fa-trash mr-1"></i>Limpar
-                </button>
-              </div>
-            </div>
-            <!-- Ace Editor para entrada com altura fixa -->
-            <div
-              id="jsonEditor"
-              style="height: auto; min-height: 500px;"
-              class="w-full h-64 border border-gray-600 rounded"
-            ></div>
-          </div>
-          <div class="mt-4 flex justify-center">
-            <button
-              id="generateBtn"
-              class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded inline-flex items-center"
-            >
-              <i class="fa-solid fa-magic mr-2"></i> Gerar Código Dart
-            </button>
-          </div>
-        </div>
-
-        <!-- Área de saída -->
-        <div class="lg:w-1/2 bg-gray-800 p-6 rounded shadow flex flex-col">
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="text-2xl font-bold">Código Gerado</h2>
-            <div class="flex space-x-2">
-              <button
-                id="downloadBtn"
-                class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded inline-flex items-center"
-              >
-                <i class="fa-solid fa-download mr-2"></i> Download
-              </button>
-              <button
-                id="copyBtn"
-                class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded inline-flex items-center"
-              >
-                <i class="fa-solid fa-copy mr-2"></i> Copiar
-              </button>
-            </div>
-          </div>
-          <!-- Ace Editor para saída (read-only) com altura fixa -->
-          <div
-            id="outputEditor"
-            style="height: auto; min-height: 600px;"
-            class="w-full h-64 border border-gray-600 rounded"
-          ></div>
-        </div>
+        </details>
+        <button class="button primary" id="generateBtn" aria-keyshortcuts="Control+Enter Meta+Enter">
+          <i data-icon="bolt"></i>Gerar Dart<kbd><span id="shortcut">Ctrl</span> ↵</kbd>
+        </button>
       </div>
 
-      <!-- Dicas e Truques -->
-      <section class="mt-8">
-        <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
-          <h2 class="text-2xl font-bold mb-4">Dicas e Truques</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i
-                class="fa-solid fa-lightbulb text-yellow-500 text-2xl mb-2"
-              ></i>
-              <h3 class="text-xl font-semibold mb-2">Use PascalCase</h3>
-              <p class="text-gray-300">
-                Sempre use PascalCase para nomes de classes, seguindo as
-                convenções do Dart.
-              </p>
-            </div>
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-code text-blue-500 text-2xl mb-2"></i>
-              <h3 class="text-xl font-semibold mb-2">JSON Válido</h3>
-              <p class="text-gray-300">
-                Certifique-se de que seu JSON está bem formatado e válido antes
-                de gerar o código.
-              </p>
-            </div>
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-gear text-green-500 text-2xl mb-2"></i>
-              <h3 class="text-xl font-semibold mb-2">Configurações</h3>
-              <p class="text-gray-300">
-                Personalize a geração do código nas configurações para atender
-                suas necessidades.
-              </p>
-            </div>
+      <div class="editors">
+        <section class="panel" aria-label="Entrada JSON">
+          <div class="panel-head">
+            <h2><i data-icon="braces"></i>JSON</h2>
+            <button id="formatJsonBtn" title="Formatar JSON" aria-label="Formatar JSON"><i data-icon="format"></i><span>Formatar</span></button>
+            <button id="clearJsonBtn" title="Limpar JSON" aria-label="Limpar JSON"><i data-icon="trash"></i></button>
+            <span class="separator"></span>
+            <button class="expand" title="Expandir editor" aria-label="Expandir editor JSON"><i data-icon="expand"></i></button>
           </div>
-        </div>
-      </section>
+          <div id="jsonEditor" class="editor"></div>
+          <div class="panel-foot">
+            <span class="status" id="validity" role="status"></span>
+            <span id="inputLines"></span>
+          </div>
+        </section>
+
+        <section class="panel" id="result" aria-label="Saída Dart">
+          <div class="panel-head">
+            <h2><i data-icon="dart"></i>Dart</h2>
+            <button id="copyBtn" title="Copiar código" aria-label="Copiar código"><i data-icon="copy"></i><span>Copiar</span></button>
+            <button id="downloadBtn" title="Baixar arquivo Dart" aria-label="Baixar arquivo Dart"><i data-icon="download"></i><span>Baixar</span></button>
+            <span class="separator"></span>
+            <button class="expand" title="Expandir editor" aria-label="Expandir editor Dart"><i data-icon="expand"></i></button>
+          </div>
+          <div id="outputEditor" class="editor"></div>
+          <div class="empty-state" hidden>
+            <i data-icon="code"></i>
+            <p id="hint"></p>
+          </div>
+          <div class="panel-foot">
+            <span class="status" id="resultStatus" role="status"></span>
+            <span id="outputLines"></span>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace-note">
+        <span><i data-icon="lock"></i>Seu JSON é processado localmente no navegador.</span>
+        <a href="documentation.html#atalhos"><i data-icon="keyboard"></i>Atalhos de teclado</a>
+      </div>
     </main>
-
-    <footer class="bg-gray-800 py-4">
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <!-- Visit Counter -->
-          <div class="text-center">
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-eye text-blue-500 text-2xl mb-2"></i>
-              <h3 class="text-lg font-semibold mb-2">Visitas</h3>
-              <div id="visitCounter" class="text-2xl font-bold text-white">
-                0
-              </div>
-              <div id="lastUpdated" class="text-sm text-gray-400 mt-1"></div>
-            </div>
-          </div>
-
-          <!-- Donation System -->
-          <div class="text-center">
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-heart text-red-500 text-2xl mb-2"></i>
-              <h3 class="text-lg font-semibold mb-2">Apoie o Projeto</h3>
-              <p class="text-gray-300 mb-2">
-                Ajude a manter este projeto ativo
-              </p>
-              <button
-                id="donateBtn"
-                class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded inline-flex items-center"
-              >
-                <i class="fa-solid fa-gift mr-2"></i> Doar
-              </button>
-            </div>
-          </div>
-
-          <!-- Advertiser Link -->
-          <div class="text-center">
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-bullhorn text-yellow-500 text-2xl mb-2"></i>
-              <h3 class="text-lg font-semibold mb-2">Seja um Anunciante</h3>
-              <p class="text-gray-300 mb-2">Alcance nossa comunidade</p>
-              <a
-                href="advertisers.html"
-                class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded inline-flex items-center"
-              >
-                <i class="fa-solid fa-arrow-right mr-2"></i> Saiba Mais
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="text-center text-gray-500 text-sm">
-          &copy; 2025 JSON para Dart Converter. Todos os direitos reservados.
-        </div>
-      </div>
-    </footer>
-
-    <script>
-      // Load navigation
-      fetch("navigation.html")
-        .then((response) => response.text())
-        .then((data) => {
-          document.getElementById("nav-placeholder").innerHTML = data;
-        });
-
-      // Visit Counter with AJAX
-      function updateVisitCounter() {
-        // First, increment the counter
-        fetch("update_visits.php", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        })
-          .then((response) => response.json())
-          .then((data) => {
-            document.getElementById("visitCounter").textContent =
-              data.totalVisits;
-            if (data.lastUpdated) {
-              const date = new Date(data.lastUpdated);
-              document.getElementById(
-                "lastUpdated"
-              ).textContent = `Última atualização: ${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
-            }
-          })
-          .catch((error) => {
-            console.error("Error updating visit counter:", error);
-            // If there's an error, try to at least get the current count
-            fetch("update_visits.php")
-              .then((response) => response.json())
-              .then((data) => {
-                document.getElementById("visitCounter").textContent =
-                  data.totalVisits;
-                if (data.lastUpdated) {
-                  const date = new Date(data.lastUpdated);
-                  document.getElementById(
-                    "lastUpdated"
-                  ).textContent = `Última atualização: ${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
-                }
-              })
-              .catch((error) =>
-                console.error("Error fetching visit count:", error)
-              );
-          });
-      }
-
-      // Update counter when page loads
-      updateVisitCounter();
-
-      // Donation System
-      document
-        .getElementById("donateBtn")
-        .addEventListener("click", function () {
-          // Here you would typically integrate with a payment gateway
-          // For now, we'll just show a message
-          alert(
-            "Obrigado pelo seu interesse em apoiar o projeto! Em breve, integraremos um sistema de pagamento seguro."
-          );
-        });
-
-      // Inicializa a instância do Ace Editor para o JSON de entrada
-      let inputEditor = ace.edit("jsonEditor");
-      inputEditor.setTheme("ace/theme/monokai");
-      inputEditor.session.setMode("ace/mode/json");
-      inputEditor.setOptions({
-        fontSize: "14px",
-        showPrintMargin: false,
-        wrap: true,
-      });
-
-      // Inicializa a instância do Ace Editor para a saída (read-only)
-      let outputEditor = ace.edit("outputEditor");
-      outputEditor.setTheme("ace/theme/monokai");
-      outputEditor.session.setMode("ace/mode/dart");
-      outputEditor.setOptions({
-        fontSize: "14px",
-        showPrintMargin: false,
-        wrap: true,
-        readOnly: true,
-        highlightActiveLine: false,
-        highlightGutterLine: false,
-      });
-      outputEditor.renderer.$cursorLayer.element.style.display = "none";
-
-      // Função para inferir o tipo Dart a partir de um valor do JSON
-      function inferType(key, value) {
-        if (value === null) return "dynamic";
-        if (typeof value === "string") {
-          let date = new Date(value);
-          if (!isNaN(date.getTime()) && value.match(/^\d{4}-\d{2}-\d{2}T/)) {
-            return "DateTime";
-          }
-          return "String";
-        }
-        if (typeof value === "number") {
-          return Number.isInteger(value) ? "int" : "double";
-        }
-        if (typeof value === "boolean") return "bool";
-        if (Array.isArray(value)) {
-          if (value.length > 0) {
-            let innerType = inferType(key, value[0]);
-            return innerType === "Object"
-              ? `List<${capitalize(key)}>`
-              : `List<${innerType}>`;
-          }
-          return "List<dynamic>";
-        }
-        if (typeof value === "object") return "Object";
-        return "dynamic";
-      }
-
-      // Função para transformar uma string em PascalCase e adicionar o sufixo
-      function capitalize(str) {
-        if (!str) return str;
-        return str.charAt(0).toUpperCase() + str.slice(1);
-      }
-
-      // Armazena as definições de classes geradas para evitar duplicidade
-      let generatedClasses = {};
-
-      // Gera o código Dart para uma classe com base em um objeto JSON
-      function generateClassCode(className, jsonObj) {
-        if (generatedClasses[className]) return ""; // evita duplicar classes já geradas
-        generatedClasses[className] = true;
-
-        let properties = "";
-        let constructorParams = "";
-        let copyWithParams = "";
-        let copyWithAssignments = "";
-        let fromJsonAssignments = "";
-        let toJsonAssignments = "";
-
-        let subClassesCode = "";
-
-        for (let key in jsonObj) {
-          let value = jsonObj[key];
-          let type = inferType(key, value);
-          let propertyType = type;
-
-          if (type === "Object" && value !== null) {
-            let subClassName = capitalize(key);
-            propertyType = subClassName;
-            subClassesCode += generateClassCode(subClassName, value);
-            fromJsonAssignments += `    ${key}: json["${key}"] == null ? null : ${subClassName}.fromJson(json["${key}"]),\n`;
-            toJsonAssignments += `    "${key}": ${key}?.toJson(),\n`;
-          } else if (type.startsWith("List<")) {
-            if (
-              value.length > 0 &&
-              typeof value[0] === "object" &&
-              value[0] !== null
-            ) {
-              let subClassName = capitalize(key);
-              propertyType = `List<${subClassName}>`;
-              subClassesCode += generateClassCode(subClassName, value[0]);
-              fromJsonAssignments += `    ${key}: json["${key}"] == null ? null : List<${subClassName}>.from(json["${key}"].map((x) => ${subClassName}.fromJson(x))),\n`;
-              toJsonAssignments += `    "${key}": ${key}?.map((x) => x.toJson())?.toList(),\n`;
-            } else {
-              fromJsonAssignments += `    ${key}: json["${key}"],\n`;
-              toJsonAssignments += `    "${key}": ${key},\n`;
-            }
-          } else if (type === "DateTime") {
-            fromJsonAssignments += `    ${key}: json["${key}"] == null ? null : DateTime.parse(json["${key}"]),\n`;
-            toJsonAssignments += `    "${key}": ${key}?.toIso8601String(),\n`;
-          } else {
-            fromJsonAssignments += `    ${key}: json["${key}"],\n`;
-            toJsonAssignments += `    "${key}": ${key},\n`;
-          }
-
-          properties += `  ${propertyType}? ${key};\n`;
-          constructorParams += `    this.${key},\n`;
-          copyWithParams += `    ${propertyType}? ${key},\n`;
-          copyWithAssignments += `    ${key}: ${key} ?? this.${key},\n`;
-        }
-
-        let classCode = `
-class ${className} {
-${properties}
-  ${className}({
-${constructorParams}  });
-  
-  ${className} copyWith({
-${copyWithParams}  }) =>
-      ${className}(
-${copyWithAssignments}      );
-  
-  factory ${className}.fromRawJson(String str) => ${className}.fromJson(json.decode(str));
-  
-  String toRawJson() => json.encode(toJson());
-  
-  factory ${className}.fromJson(Map<String, dynamic> json) => ${className}(
-${fromJsonAssignments}  );
-  
-  Map<String, dynamic> toJson() => {
-${toJsonAssignments}  };
-}
-`;
-
-        return subClassesCode + classCode;
-      }
-
-      function generateDartCode(rootClassName, jsonString) {
-        generatedClasses = {};
-        let parsed;
-        try {
-          parsed = JSON.parse(jsonString);
-        } catch (e) {
-          return "// Erro: JSON inválido";
-        }
-        let classesCode = "";
-        if (typeof parsed === "object" && !Array.isArray(parsed)) {
-          classesCode = generateClassCode(rootClassName, parsed);
-        } else if (
-          Array.isArray(parsed) &&
-          parsed.length > 0 &&
-          typeof parsed[0] === "object"
-        ) {
-          classesCode = generateClassCode(rootClassName, parsed[0]);
-        } else {
-          return "// O JSON deve ser um objeto ou um array de objetos";
-        }
-        let imports = `import 'dart:convert';\n\n`;
-        return imports + classesCode;
-      }
-
-      // Event Listeners
-      let generateBtn = document.getElementById("generateBtn");
-      generateBtn.addEventListener("click", () => {
-        let className = document.getElementById("className").value.trim();
-        let jsonInput = inputEditor.getValue().trim();
-        if (!className) {
-          outputEditor.setValue("// Por favor, informe o nome da classe raiz.");
-          return;
-        }
-        if (!jsonInput) {
-          outputEditor.setValue("// Por favor, insira o JSON.");
-          return;
-        }
-        let code = generateDartCode(className, jsonInput);
-        outputEditor.setValue(code);
-        outputEditor.clearSelection();
-      });
-
-      let copyBtn = document.getElementById("copyBtn");
-      copyBtn.addEventListener("click", () => {
-        let code = outputEditor.getValue();
-        navigator.clipboard
-          .writeText(code)
-          .then(() => {
-            copyBtn.innerHTML = `<i class="fa-solid fa-check mr-2"></i> Copiado!`;
-            setTimeout(() => {
-              copyBtn.innerHTML = `<i class="fa-solid fa-copy mr-2"></i> Copiar`;
-            }, 2000);
-          })
-          .catch((err) => {
-            console.error("Erro ao copiar o código: ", err);
-          });
-      });
-
-      let formatJsonBtn = document.getElementById("formatJsonBtn");
-      formatJsonBtn.addEventListener("click", () => {
-        try {
-          let jsonInput = inputEditor.getValue().trim();
-          if (jsonInput) {
-            let formatted = JSON.stringify(JSON.parse(jsonInput), null, 2);
-            inputEditor.setValue(formatted);
-          }
-        } catch (e) {
-          alert("JSON inválido. Por favor, verifique a formatação.");
-        }
-      });
-
-      let clearJsonBtn = document.getElementById("clearJsonBtn");
-      clearJsonBtn.addEventListener("click", () => {
-        inputEditor.setValue("");
-      });
-
-      let downloadBtn = document.getElementById("downloadBtn");
-      downloadBtn.addEventListener("click", () => {
-        let code = outputEditor.getValue();
-        if (!code) {
-          alert("Não há código para baixar.");
-          return;
-        }
-
-        let className =
-          document.getElementById("className").value.trim() || "generated";
-        let blob = new Blob([code], { type: "text/plain" });
-        let url = window.URL.createObjectURL(blob);
-        let a = document.createElement("a");
-        a.href = url;
-        a.download = `${className.toLowerCase()}.dart`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
-      });
-    </script>
+    <footer class="site-footer"></footer>
   </body>
 </html>

@@ -1,155 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Seja um Anunciante - Conversor JSON para Dart</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-      };
-    </script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Apresente sua ferramenta ou serviço a quem desenvolve com Dart e Flutter.">
+    <title>Anuncie no JSON2Dart · JSON2Dart</title>
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/pages.css">
+    <script src="assets/site.js"></script>
+    <script defer src="assets/advertisers.js"></script>
   </head>
-  <body class="bg-gray-900 text-white min-h-screen flex flex-col">
-    <div id="nav-placeholder"></div>
-
-    <main class="flex-grow container mx-auto px-4 py-6">
-      <section class="mb-8">
-        <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
-          <h1 class="text-3xl font-bold mb-4">Seja um Anunciante</h1>
-          <p class="text-gray-300 mb-6">
-            Ofereça sua marca ou serviço para nossa comunidade de
-            desenvolvedores Flutter e Dart. Preencha o formulário abaixo para
-            solicitar informações sobre nossos planos de publicidade.
-          </p>
-
-          <form id="advertiserForm" class="space-y-4">
-            <div>
-              <label for="name" class="block text-gray-300 font-semibold mb-1"
-                >Nome</label
-              >
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                class="w-full border border-gray-600 rounded p-2 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div>
-              <label for="email" class="block text-gray-300 font-semibold mb-1"
-                >Email</label
-              >
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                class="w-full border border-gray-600 rounded p-2 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div>
-              <label
-                for="company"
-                class="block text-gray-300 font-semibold mb-1"
-                >Empresa</label
-              >
-              <input
-                type="text"
-                id="company"
-                name="company"
-                required
-                class="w-full border border-gray-600 rounded p-2 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div>
-              <label
-                for="message"
-                class="block text-gray-300 font-semibold mb-1"
-                >Mensagem</label
-              >
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                required
-                class="w-full border border-gray-600 rounded p-2 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded inline-flex items-center"
-            >
-              <i class="fa-solid fa-paper-plane mr-2"></i> Enviar Solicitação
-            </button>
-          </form>
-        </div>
+  <body data-page="advertisers">
+    <header class="site-header"></header>
+    <main class="wrap" id="main">
+      <section class="page-intro">
+        <h1>Anuncie no JSON2Dart<span>.</span></h1>
+        <p>Apresente sua ferramenta ou serviço a quem desenvolve com Dart e Flutter.</p>
       </section>
-
-      <section class="mb-8">
-        <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
-          <h2 class="text-2xl font-bold mb-4">Benefícios de Anunciar</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-users text-blue-500 text-2xl mb-2"></i>
-              <h3 class="text-xl font-semibold mb-2">Público Qualificado</h3>
-              <p class="text-gray-300">
-                Alcance desenvolvedores Flutter e Dart ativos.
-              </p>
-            </div>
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i
-                class="fa-solid fa-chart-line text-green-500 text-2xl mb-2"
-              ></i>
-              <h3 class="text-xl font-semibold mb-2">Alto Engajamento</h3>
-              <p class="text-gray-300">Nossa comunidade é ativa e engajada.</p>
-            </div>
-            <div class="bg-gray-700 p-4 rounded-lg">
-              <i class="fa-solid fa-globe text-yellow-500 text-2xl mb-2"></i>
-              <h3 class="text-xl font-semibold mb-2">Alcance Global</h3>
-              <p class="text-gray-300">
-                Acesse desenvolvedores de todo o mundo.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="bg-gray-800 py-4">
-      <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
-        &copy; 2025 JSON para Dart Converter. Todos os direitos reservados.
+      <div class="advertising">
+        <form class="card" id="advertiserForm">
+          <h2>Prepare sua proposta</h2>
+          <label class="field">Nome
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="field">E-mail
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">Empresa
+            <input type="text" name="company" autocomplete="organization" required>
+          </label>
+          <label class="field">Mensagem
+            <textarea name="message" rows="4" placeholder="O que você quer divulgar? Em qual período?" required></textarea>
+          </label>
+          <button class="button primary" type="submit"><i data-icon="copy"></i>Copiar proposta</button>
+          <textarea id="proposal" aria-label="Proposta para copiar" rows="6" readonly hidden></textarea>
+        </form>
+        <section class="contact">
+          <div class="flight" aria-hidden="true"><img src="assets/flight.svg" alt=""></div>
+          <h2>Como entrar em contato</h2>
+          <p>Preencha o formulário e copie a proposta. Para enviá-la, use um canal de contato do perfil do responsável pelo projeto.</p>
+          <p>Os dados ficam no seu navegador. O formulário não envia mensagens automaticamente.</p>
+          <a class="button" target="_blank" rel="noopener" href="https://github.com/jeffersonmello"><i data-icon="github"></i>Ver perfil no GitHub<i data-icon="external"></i></a>
+        </section>
       </div>
-    </footer>
-
-    <script>
-      // Load navigation
-      fetch("navigation.html")
-        .then((response) => response.text())
-        .then((data) => {
-          document.getElementById("nav-placeholder").innerHTML = data;
-        });
-
-      // Handle form submission
-      document
-        .getElementById("advertiserForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-          // Here you would typically send the form data to your backend
-          alert(
-            "Sua solicitação foi enviada com sucesso! Entraremos em contato em breve."
-          );
-          this.reset();
-        });
-    </script>
+    </main>
+    <footer class="site-footer"></footer>
   </body>
 </html>

@@ -1,83 +1,49 @@
-# JSON para Dart Converter
+# JSON2Dart
 
-Uma ferramenta web gratuita para converter estruturas JSON em classes Dart completas, incluindo métodos `fromJson`, `toJson`, `copyWith` e outros recursos úteis para desenvolvimento Flutter e Dart.
+Conversor de JSON em classes Dart para projetos Flutter. O processamento acontece no navegador. Você pode editar um objeto ou uma lista de objetos, conferir o resultado ao lado e copiar o código ou baixar o arquivo `.dart`.
 
-## Características
+## Como usar
 
-- 🚀 Conversão rápida e precisa de JSON para classes Dart
-- 📝 Geração automática de métodos `fromJson` e `toJson`
-- 🔄 Suporte ao método `copyWith` para imutabilidade
-- 📦 Suporte a tipos complexos e aninhados
-- 🎨 Interface moderna e responsiva
-- 🌙 Modo escuro por padrão
-- 📱 Design responsivo para todos os dispositivos
-- 💾 Download do código gerado
-- 📋 Cópia rápida do código
-- ⚙️ Configurações personalizáveis
+1. Abra o conversor e escolha o nome da classe raiz, como `User` ou `MeuPedido`.
+2. Cole o JSON ou selecione **Carregar exemplo**. Use **Formatar** para organizar a entrada.
+3. Confira o indicador de validade e ajuste as **Opções**.
+4. Clique em **Gerar Dart** ou pressione **Ctrl + Enter** (**⌘ + Enter** no macOS).
+5. Use **Copiar** ou **Baixar** no painel Dart. Para sair do editor ampliado, pressione **Esc**.
 
-## Páginas
+Veja também a [documentação](documentation.html), os [exemplos](examples.html) e as [configurações](settings.html).
 
-1. **Página Principal**
-   - Editor JSON com formatação automática
-   - Visualização do código Dart gerado
-   - Botões para copiar e baixar o código
-   - Dicas e truques para uso
+## Geração das classes
 
-2. **Documentação**
-   - Guia completo de uso
-   - Explicação dos recursos
-   - Tipos suportados
-   - Melhores práticas
+- A classe raiz aparece primeiro. Objetos aninhados geram outras classes no mesmo arquivo.
+- Uma lista na raiz produz o modelo de um item. A inferência considera os campos de todos os objetos da amostra.
+- O gerador reconhece números, booleanos, texto, datas com hora em ISO 8601, listas e objetos. Campos sem tipo identificável usam `dynamic`.
+- As classes têm campos `final`, construtor `const`, `fromJson` e `toJson`. Você pode configurar `copyWith` e os métodos `fromRawJson` e `toRawJson`, que dependem de `dart:convert`.
+- Por padrão, os campos são opcionais. Ao desativar essa opção, os campos presentes e preenchidos em todas as amostras ficam obrigatórios.
+- É possível ajustar o sufixo das classes, a ordem das propriedades, a indentação e as importações.
 
-3. **Exemplos**
-   - Exemplos práticos de conversão
-   - Casos de uso comuns
-   - Demonstração de recursos
+O tema e as opções ficam no `localStorage`. A entrada é preservada no `sessionStorage` da aba ao navegar entre páginas. O botão de limpar remove o conteúdo do editor.
 
-4. **Configurações**
-   - Personalização da geração de código
-   - Opções de formatação
-   - Configurações de nomenclatura
-   - Importações personalizadas
+## Desenvolvimento
 
-## Tecnologias Utilizadas
+O site usa HTML, CSS e JavaScript, sem etapa de compilação. Para executar localmente, sirva a raiz do projeto, por exemplo com PHP:
 
-- HTML5
-- CSS3 (Tailwind CSS)
-- JavaScript
-- Ace Editor
-- Font Awesome
-- LocalStorage para configurações
+```sh
+php -S 127.0.0.1:8080
+```
 
-## Como Usar
+Abra [localhost](http://127.0.0.1:8080/). O contador de visitas em `update_visits.php` grava em `visits.json` e precisa de permissão de escrita. O conversor também funciona em hospedagem estática, sem o contador. A [página de anúncios](advertisers.html) prepara uma proposta para copiar e enviar manualmente.
 
-1. Acesse a página principal
-2. Digite o nome da classe raiz
-3. Cole seu JSON no editor
-4. Clique em "Gerar Código Dart"
-5. Copie ou baixe o código gerado
+Para testar o gerador, use Node.js 18 ou superior:
 
-## Configurações Disponíveis
+```sh
+node --test
+```
 
-- Geração de método `copyWith`
-- Geração de métodos `fromRawJson`/`toRawJson`
-- Suporte a Null Safety
-- Sufixo para classes
-- Convenção para enums
-- Indentação
-- Ordenação de propriedades
-- Importações personalizadas
-
-## Contribuindo
-
-Contribuições são bem-vindas! Sinta-se à vontade para:
-
-1. Fazer um fork do projeto
-2. Criar uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abrir um Pull Request
+O gerador fica em [assets/generator.js](assets/generator.js). A navegação e o tema são compartilhados em [assets/site.js](assets/site.js) e [assets/site.css](assets/site.css). Os recursos do editor e as fontes são servidos localmente.
 
 ## Licença
 
-Este projeto está licenciado sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+Código do projeto sob a [licença MIT](LICENSE). Os componentes de terceiros mantêm suas licenças originais.
+
+- [Ace 1.43.3](assets/ace/LICENSE), distribuição `src-min-noconflict` do pacote `ace-builds`
+- [DM Sans](assets/fonts/dm-sans-LICENSE.txt) e [JetBrains Mono](assets/fonts/jetbrains-mono-LICENSE.txt), fontes variáveis latinas distribuídas pelo Fontsource
